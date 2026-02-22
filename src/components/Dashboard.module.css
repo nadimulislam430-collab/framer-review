@@ -1,0 +1,126 @@
+/* src/components/Dashboard.module.css */
+
+.dashboardContainer {
+    width: 100%;
+    animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.metricsHeader {
+    margin-bottom: var(--space-6);
+}
+
+.metricCard {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    height: 100%;
+    min-height: 120px;
+}
+
+.metricCard h3 {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: var(--space-2);
+}
+
+.metricCard .value {
+    font-size: 3rem;
+    font-weight: 600;
+    line-height: 1;
+    font-family: var(--font-heading);
+}
+
+.healthScore {
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.criticalValue {
+    color: var(--status-critical);
+}
+
+.warningValue {
+    color: var(--status-warning);
+}
+
+.suggestionValue {
+    color: var(--status-suggestion);
+}
+
+/* Tabs Layout */
+.tabsContainer {
+    margin-top: var(--space-8);
+}
+
+.tabsList {
+    display: flex;
+    gap: var(--space-2);
+    overflow-x: auto;
+    padding-bottom: var(--space-3);
+    margin-bottom: var(--space-5);
+    scrollbar-width: none;
+    /* Firefox */
+}
+
+.tabsList::-webkit-scrollbar {
+    display: none;
+    /* Chrome/Safari */
+}
+
+.tabBtn {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-light);
+    color: var(--text-secondary);
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-xl);
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.tabBtn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-primary);
+}
+
+.tabActive {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
+    color: var(--text-primary);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.05);
+}
+
+/* Issue List */
+.issuesList {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.emptyState {
+    text-align: center;
+    padding: var(--space-8) 0;
+    color: var(--text-secondary);
+    font-style: italic;
+}

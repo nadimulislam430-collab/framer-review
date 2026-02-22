@@ -1,0 +1,187 @@
+/* src/components/IssueCard.module.css */
+
+.card {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-4);
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.card:hover {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.15);
+    transform: translateX(4px);
+}
+
+/* Left Accent Line based on Severity */
+.card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+}
+
+.severityCritical::before {
+    background-color: var(--status-critical);
+}
+
+.severityWarning::before {
+    background-color: var(--status-warning);
+}
+
+.severitySuggestion::before {
+    background-color: var(--status-suggestion);
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--space-2);
+}
+
+.titleGroup {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    font-family: var(--font-heading);
+}
+
+.location {
+    font-size: 0.85rem;
+    font-family: var(--font-body);
+    color: var(--text-secondary);
+    background: rgba(0, 0, 0, 0.3);
+    padding: 2px 8px;
+    border-radius: 4px;
+    display: inline-block;
+    width: max-content;
+}
+
+.badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: var(--radius-xl);
+    letter-spacing: 0.05em;
+}
+
+.badgeCritical {
+    background: var(--status-critical-bg);
+    color: var(--status-critical);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.badgeWarning {
+    background: var(--status-warning-bg);
+    color: var(--status-warning);
+    border: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+.badgeSuggestion {
+    background: var(--status-suggestion-bg);
+    color: var(--status-suggestion);
+    border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.body {
+    margin-top: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.description {
+    font-size: 0.95rem;
+    color: #d4d4d8;
+    line-height: 1.5;
+}
+
+.fixPanel {
+    background: rgba(168, 85, 247, 0.05);
+    border-left: 3px solid var(--accent-secondary);
+    padding: var(--space-3);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.fixHeader {
+    font-size: 0.85rem;
+    color: var(--accent-secondary);
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: var(--space-1);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.fixText {
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    line-height: 1.5;
+}
+
+.toggleIcon {
+    color: var(--text-secondary);
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.expanded.toggleIcon {
+    transform: rotate(180deg);
+}
+
+.screenshotContainer {
+    margin-top: var(--space-4);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(0, 0, 0, 0.2);
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+    position: relative;
+    max-height: 250px;
+}
+
+.screenshotContainer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-lg);
+    pointer-events: none;
+}
+
+.screenshotImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+    transition: transform 0.6s ease;
+}
+
+.screenshotContainer:hover .screenshotImage {
+    transform: scale(1.02);
+}
